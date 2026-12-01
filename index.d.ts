@@ -1,5 +1,3 @@
-declare module 'fortnite-serverreplay-downloader';
-
 interface Checkpoint {
   Id: string,
   Group: string,
@@ -7,7 +5,7 @@ interface Checkpoint {
   Time1: number,
   Time2: number,
   DownloadLink?: string,
-  FileSize: number,
+  FileSize?: number,
 }
 
 interface Event {
@@ -17,7 +15,7 @@ interface Event {
   Time1: number,
   Time2: number,
   DownloadLink?: string,
-  FileSize: number,
+  FileSize?: number,
 }
 
 interface DataChunk {
@@ -26,7 +24,7 @@ interface DataChunk {
   Time2: number,
   SizeInBytes: number,
   DownloadLink?: string,
-  FileSize: number,
+  FileSize?: number,
 }
 
 interface MetaDataResult {
@@ -40,7 +38,7 @@ interface MetaDataResult {
   bCompressed: boolean,
   DesiredDelayInSeconds: number,
   DownloadLink?: string,
-  FileSize: number,
+  FileSize?: number,
   Checkpoints: Checkpoint[],
   Events: Event[],
   DataChunks: DataChunk[],
@@ -48,7 +46,7 @@ interface MetaDataResult {
 
 interface MetaDataOptions {
   matchId: string,
-  chunkDownloadLinks: boolean,
+  chunkDownloadLinks?: boolean,
   debugCallback?: (event: DebugEvent) => void,
 }
 
@@ -101,7 +99,7 @@ interface SaveReplayOptions extends ReplayOptions {
   fileName?: string,
 }
 
-export function downloadMetadata(options: MetaDataOptions): Promise<MetaDataResult>;
+export function downloadMetadata(options: MetaDataOptions): Promise<MetaDataResult | null>;
 
 export function downloadReplay(options: ReplayOptions): Promise<Buffer>;
 

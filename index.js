@@ -42,14 +42,22 @@ async function saveReplay({
 
     // outputDir がファイルパスかディレクトリかを判定
     const hasExtension = path.extname(resolvedOutputPath).length > 0;
+    let isFilePath = hasExtension;
+    try {
+        const info = await fs.promises.stat(resolvedOutputPath);
+        if (info.isDirectory()) isFilePath = false;
+        if (info.isFile()) isFilePath = true;
+    } catch (error) {
+        if (error?.code !== "ENOENT") throw error;
+    }
 
-    const outputDirectory = hasExtension
+    const outputDirectory = isFilePath
         ? path.dirname(resolvedOutputPath)
         : resolvedOutputPath;
 
     await ensureDir(outputDirectory);
 
-    const outputFilePath = hasExtension
+    const outputFilePath = isFilePath
         ? resolvedOutputPath
         : path.join(
             outputDirectory,
